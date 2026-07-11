@@ -3,9 +3,10 @@
 > 这是我带团队把 Agent / RAG 从 Demo 推到生产过程中整理的一份决策清单，重点在选型、避坑和评估。
 
 <p align="center">
+  <a href="https://github.com/sasharun/ai-agent-luodi-shizhan"><img src="https://img.shields.io/github/stars/sasharun/ai-agent-luodi-shizhan?style=social" alt="stars"></a>
   <img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen">
   <img alt="License CC0" src="https://img.shields.io/badge/License-CC0--1.0-lightgrey">
-  <img alt="Last Update" src="https://img.shields.io/badge/last%20update-2026--06-blue">
+  <img alt="Last Update" src="https://img.shields.io/badge/last%20update-2026--07-blue">
 </p>
 
 ---
@@ -15,6 +16,16 @@
 写这份东西的起因很简单：2025 年下半年开始，找我聊"想上个 AI"的客户突然变多，但十个里有八个开口就是"我想做个像 XX 那样的 Agent"，对底下的工程取舍基本没概念。聊多了我发现，大家踩的坑高度重复——选型拍脑袋、RAG 检索糊弄、上线了没法评估好坏、Demo 惊艳生产翻车。
 
 所以把这些反复讲的东西落成文档，主要写给：想给业务接 AI 但不知道从哪下手的老板 / 产品，以及刚上手 Agent 的工程师。
+
+---
+
+## 2026 提醒（写在前面）
+
+1. **Demo ≠ 生产**：会聊天不代表能稳定办业务  
+2. **RAG 先于 Agent**：检索质量不行，Agent 只会一本正经胡说  
+3. **Eval 从 Day 1**：没有评估集就没有「变好了」  
+4. **MCP / 工具调用**是加速器，不是替代需求澄清  
+5. 报价务必拆：模型费 / 工程 / 数据清洗 / 评估 / 运维
 
 ---
 
@@ -29,6 +40,7 @@
 - [七、十个最常见的坑（附自查清单）](#七十个最常见的坑附自查清单)
 - [八、报价锚点：一个 AI 项目大概多少钱](#八报价锚点一个-ai-项目大概多少钱)
 - [九、怎么挑外包/技术合作方（避免被"蹭概念"的坑）](#九怎么挑外包技术合作方避免被蹭概念的坑)
+- [补充资源包](#补充资源包)
 - [数据来源](#数据来源)
 - [贡献](#贡献)
 - [License](#license)
@@ -259,6 +271,31 @@ AI 火了之后，**蹭概念的供应商特别多**。PPT 一个比一个炫，
 - ⚠️ 代码不给、部署在它的平台、想迁走要加钱——典型的平台锁定。
 - ⚠️ 报价拍脑袋、不肯拆解。
 
+
+---
+
+## 补充资源包
+
+- [SaaS/MVP 外包避坑指南](https://github.com/sasharun/saas-mvp-waibao-zhinan) — 报价锚点、合同雷区、签字前清单  
+- 只要外贸站不要 AI 中台 → [nextjs-export-starter](https://github.com/sasharun/nextjs-export-starter)
+
+
+
+### 官方 / 稳定资源
+
+- [Model Context Protocol Docs](https://modelcontextprotocol.io/docs/getting-started/intro) — MCP 概念、架构、Server / Client / SDK 的官方入口。
+- [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) — 适合看 Agent loop、handoff、guardrails、tracing、session 和 MCP tool calling 的实现边界。
+- [Ragas Docs](https://docs.ragas.io/en/stable/) — 从“感觉不错”走向系统化 RAG / LLM 应用评估的工具入口。
+- [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) — Agent 项目只要接企业数据、后台、文件或业务系统，就要把安全验收写进交付。
+
+### 可复制模板
+
+| 模板 | 直接复制的字段 |
+|---|---|
+| Agent 需求 Brief | 业务目标、用户角色、可调用工具、数据源、禁止动作、人工介入点、成功指标 |
+| RAG 测试集 | 问题、标准答案、来源文档、难度、必须引用段落、不可接受答案、评估结果 |
+| Eval 记录表 | 版本、Prompt、模型、工具、测试集、通过率、失败样例、修复动作、回归结果 |
+| 上线守护清单 | 权限边界、日志脱敏、人工确认、失败兜底、限流、成本预算、监控告警、回滚方案 |
 
 ---
 
