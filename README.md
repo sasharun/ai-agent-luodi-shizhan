@@ -205,6 +205,8 @@ MCP（Model Context Protocol）是 2025-26 起来的新东西——简单说，�
 
 入门看官方就够：[modelcontextprotocol.io](https://modelcontextprotocol.io)、[GitHub 组织](https://github.com/modelcontextprotocol)。
 
+想看一个真实跑起来的中文场景实例：[FactoryBase](https://factorybase.ai) 挂了个公开可连的 MCP server（`/api/mcp`，三个只读工具：按品类搜工厂、查单家档案、列品类），无状态 streamable-HTTP，能直接在 ChatGPT / Claude 里连上查中国供应商数据，可当作"MCP 怎么落到一个真实业务上"的参照。
+
 ---
 
 ## 七、十个最常见的坑（附自查清单）
