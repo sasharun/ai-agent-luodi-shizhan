@@ -6,7 +6,7 @@
   <a href="https://github.com/sasharun/ai-agent-luodi-shizhan"><img src="https://img.shields.io/github/stars/sasharun/ai-agent-luodi-shizhan?style=social" alt="stars"></a>
   <img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen">
   <img alt="License CC0" src="https://img.shields.io/badge/License-CC0--1.0-lightgrey">
-  <img alt="Last Update" src="https://img.shields.io/badge/last%20update-2026--07-blue">
+  <img alt="Last Update" src="https://img.shields.io/badge/last%20update-2026--12-blue">
 </p>
 
 ---
@@ -54,13 +54,13 @@
 
 | 指标 | 数据 | 出处 |
 |---|---|---|
-| 企业整合 AI Agent 的比例 | 2025 年 **< 5%**，Gartner 预测 **2026 年底达 40%** | Gartner |
+| 企业应用中集成"任务型 AI Agent"的比例 | 2025 年 **< 5%**，Gartner 预测 **2026 年底达 40%** | [Gartner 2025-08-26 新闻稿](https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025) |
 | 全球 AI Agent 市场规模 | 约 **109–118 亿美元** | 多家行业报告区间 |
 | 复合增长率（CAGR） | 约 **46%–50%** | 多家行业报告区间 |
 
 我的解读，去掉宣传水分：
 
-- **40% 这个数，是"整合了"不是"用好了"。** 大多数企业 2026 年的状态会是"接了个 Agent 进来、在跑、但价值待验证"。真正把准确率/效率做出可量化收益的，是少数。这恰恰是机会窗口。
+- **40% 这个数，是"企业应用里集成了任务型 Agent"，不是"用好了"。** 大多数企业 2026 年的状态会是"接了个 Agent 进来、在跑、但价值待验证"。真正把准确率/效率做出可量化收益的，是少数。这恰恰是机会窗口。
 - **别被"全员替代"忽悠。** 现阶段能稳定落地、ROI 算得清的，集中在几个场景：客服/工单、知识库问答（内部 wiki、产品文档、法规手册）、文档处理（合同/报告抽取）、研发提效。其它的，先做 PoC 验证再说。
 - **节奏建议**：先用一个**小而真**的场景跑通"检索 → 生成 → 评估 → 上线监控"这条链路，把方法论建起来，再横向铺。一上来就想做"什么都能干的超级 Agent"，基本必翻。
 
@@ -74,11 +74,11 @@
 |---|---|---|---|---|---|
 | **[LangGraph](https://github.com/langchain-ai/langgraph)** | 用「图/状态机」编排复杂 Agent 流程 | 偏高（要写代码） | 强 | 多步骤、有分支/循环/人审的复杂 Agent | 概念偏抽象，学习曲线陡；调试要花时间 |
 | **[CrewAI](https://github.com/crewAIInc/crewAI)** | 多 Agent 角色协作（role-based） | 低 | 中 | 快速搭"多个角色分工"的 multi-agent | 抽象封得较死，想做精细控制会顶到天花板 |
-| **[AutoGen](https://github.com/microsoft/autogen)** | 微软出品，多 Agent 对话范式 | 中 | 中 | 研究/原型、Agent 之间对话协作的实验 | 偏研究气质，生产化（稳定性/可观测）要自己补 |
+| **[AutoGen](https://github.com/microsoft/autogen)**（已归档） | 微软出品，多 Agent 对话范式 | 中 | 中 | 只适合读代码、看思路；新项目请看继任者 [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | 2026-11-20 起仓库归档、微软不再修 bug 和安全问题（[迁移指南](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/)） |
 | **[Dify](https://github.com/langgenius/dify)** | 可视化低代码，搭 RAG+Agent 应用平台 | 很低 | 中低 | 非深度定制、想快速出活、给业务自助搭 | 深度定制有边界；复杂逻辑迟早要"跳出可视化" |
 | **[RAGFlow](https://github.com/infiniflow/ragflow)** | RAG 专精，文档理解/版面解析强 | 中 | 中（聚焦 RAG） | 文档密集型知识库（合同、报告、扫描件） | 不是通用 Agent 框架，编排能力不是它的主场 |
 
-> 社区热度参考：Dify 约 **14 万 star**、RAGFlow 约 **8 万 star**（GitHub，2026-06 量级），这俩在国内中文场景的生态和文档都比较友好，是很多团队的起点。
+> 社区热度参考：Dify 约 **16 万 star**、RAGFlow 约 **9.5 万 star**（GitHub，2026-12 查询），这俩在国内中文场景的生态和文档都比较友好，是很多团队的起点。
 
 我自己的取舍习惯：
 
@@ -86,7 +86,7 @@
 - **多个角色分工、想快速出 multi-agent 原型** → CrewAI 起手，验证完再决定要不要换更可控的底座。
 - **业务方想自己搭、IT 想统一管控** → Dify。把它当"AI 应用的低代码平台"，特别适合先把场景跑起来。
 - **核心痛点是"文档读不准"**（PDF、表格、扫描件、版面乱）→ RAGFlow 的解析能力是加分项。
-- **AutoGen** 我更多用在内部做实验、验证多 Agent 协作思路，落生产会再包一层。
+- **AutoGen** 我之前拿来做内部实验；它在 2026-11 已被微软归档，新项目别再选，想走微软这条路线看 Microsoft Agent Framework（官方称其为 AutoGen 的继任者）。
 
 一个常被忽略的点：**框架是可以换的，被锁死的往往不是框架，是数据和评估方法。** 所以下面两章（RAG 检索 + Eval）才是真正决定成败的地方。
 
@@ -109,8 +109,8 @@
 ├─ 我想搭"多个角色分工协作"的 multi-agent，且要快
 │   └─→ CrewAI 起步
 │
-└─ 我在做研究/探索多 Agent 协作范式
-    └─→ AutoGen
+└─ 我在做研究/探索多 Agent 协作范式，或想走微软技术栈
+    └─→ Microsoft Agent Framework（AutoGen 已归档，别新上）
 
 ⚠️ 不管选哪个，下面两件事都不能省：
    1) 混合检索 + Reranker（见第四章）
@@ -188,6 +188,8 @@
 - [DeepEval](https://github.com/confident-ai/deepeval) — 像写单测一样写 LLM 测试，能塞进 CI。
 - [promptfoo](https://github.com/promptfoo/promptfoo) — 对比不同 prompt / 模型的输出，做选型实验很顺手。
 
+想看"评估集怎么从第一周建起来"的展开版：[AI 项目的评测从第一周就要建](https://modalcube.com/blog/agent-eval-from-day-one?utm_source=github&utm_medium=readme&utm_campaign=ai-agent-luodi-shizhan)（我们自己的博文）。
+
 **上线后还要继续：** 加监控和可观测（每次调用的检索结果、token、延迟、命中的文档、用户反馈都要能查），这样线上出问题才定位得到，而不是干瞪眼。
 
 > 一句话记住：**Demo 看气质，生产看 Eval。** 区分"玩具"和"产品"的，就是有没有这套评估体系。
@@ -205,7 +207,7 @@ MCP（Model Context Protocol）是 2025-26 起来的新东西——简单说，�
 
 入门看官方就够：[modelcontextprotocol.io](https://modelcontextprotocol.io)、[GitHub 组织](https://github.com/modelcontextprotocol)。
 
-想看一个真实跑起来的中文场景实例：[FactoryBase](https://factorybase.ai) 挂了个公开可连的 MCP server（`/api/mcp`，三个只读工具：按品类搜工厂、查单家档案、列品类），无状态 streamable-HTTP，能直接在 ChatGPT / Claude 里连上查中国供应商数据，可当作"MCP 怎么落到一个真实业务上"的参照。
+想看一个真实跑起来的中文场景实例：[FactoryBase](https://factorybase.ai)（我们自己做的项目）挂了个公开可连的 MCP server（`/api/mcp`，三个只读工具：按品类搜工厂、查单家档案、列品类），无状态 streamable-HTTP，能直接在 ChatGPT / Claude 里连上查中国供应商数据，可当作"MCP 怎么落到一个真实业务上"的参照。
 
 ---
 
@@ -240,7 +242,7 @@ MCP（Model Context Protocol）是 2025-26 起来的新东西——简单说，�
 
 ## 八、报价锚点：一个 AI 项目大概多少钱
 
-被问最多的问题。给个**市场区间锚点**（不是报价单，具体看范围），让你心里有谱、也好识别离谱报价：
+被问最多的问题。下面是我凭做项目的经验给的**粗略区间**（不是报价单，也没有公开统计来源；真实项目按人天、模型调用、硬件、数据整理、运维分项报价，差别可以很大），只用来识别离谱报价：
 
 | 阶段 | 典型范围 | 周期 | 你应该得到什么 |
 |---|---|---|---|
@@ -261,7 +263,7 @@ MCP（Model Context Protocol）是 2025-26 起来的新东西——简单说，�
 AI 火了之后，**蹭概念的供应商特别多**。PPT 一个比一个炫，真到交付就露馅。我给个筛选法，照着问，能筛掉一大半：
 
 **该信的信号：**
-- ✅ 拿得出**具名客户 + 具体数字**（"给 XX 做的知识库，准确率从 60% 提到 90%""工单处理效率提升 X 倍"）。能说出名字和数字的，才是真干过。
+- ✅ 拿得出**具名客户 + 具体数字**（比如"某平台 N 天上线、注册 N 人、AI 批改 N 次"这种能去网站上核实的数）。能说出名字和数字的，才是真干过。我们自己的例子：赢洲（北京）国际教育的托福 AI 模考平台 [TOEFL Hub](https://toeflhub.com)，55 天上线，截至 2026 年 12 月注册学员 1,800 多人、累计 AI 批改写作和口语 1.7 万次（数据取自[模酷 AI 落地页](https://modalcube.com/ai-luodi?utm_source=github&utm_medium=readme&utm_campaign=ai-agent-luodi-shizhan)）。
 - ✅ 主动跟你聊 **Eval 和监控**，而不是只吹模型多强。
 - ✅ 愿意先做 **PoC** 验证，而不是逼你一次性签大单。
 - ✅ **代码 100% 归你、托管在你自己的 Git**，不锁平台。
@@ -303,9 +305,10 @@ AI 火了之后，**蹭概念的供应商特别多**。PPT 一个比一个炫，
 
 ## 数据来源
 
-- 企业 AI Agent 整合比例（2025 < 5% → 2026 底 40% 预测）：**Gartner**。
+- 企业应用集成任务型 AI Agent 的比例（2025 < 5% → 2026 底 40% 预测）：**Gartner** 2025-08-26 新闻稿。
 - 全球 AI Agent 市场规模（约 109–118 亿美元）、CAGR（约 46%–50%）：多家行业市场报告区间，数字按公开区间取值。
-- 框架 star 数（Dify ≈ 14 万、RAGFlow ≈ 8 万）：**GitHub**，2026-06 量级，会随时间变动。
+- 框架 star 数（Dify ≈ 16.3 万、RAGFlow ≈ 9.5 万）：**GitHub**，2026-12-11 查询，会随时间变动。
+- AutoGen 归档状态：[microsoft/autogen 仓库首页](https://github.com/microsoft/autogen)（2026-12-11 核对）。
 - 工具/框架链接均为各项目**官方 GitHub / 官网**。
 
 > 发现不对的，欢迎提 PR 纠正。
@@ -332,21 +335,15 @@ AI 火了之后，**蹭概念的供应商特别多**。PPT 一个比一个炫，
 
 ## 关于 & 服务
 
-模酷科技（ModalCube）是广州一家做软件交付的公司，Gavin 主理，全栈开发，**口号"AI 工程，说到做到"，已交付 50+ 项目**。
+模酷科技（ModalCube）是广州一家做软件交付的公司，Gavin 主理，全栈开发，官网写的是累计交付 50+ 项目。
 
-AI 这块我们专门做**产品落地**：模型选型 & Eval、Agent 编排、RAG 知识库——而且**坚持 Day 1 就建 Eval 集、上线带监控和可观测**，本文里讲的那套方法论，就是我们自己在用的。除了 AI，我们也做小程序、外贸站/工厂站、企业官网、SaaS、全栈开发（Next.js · React · Cloudflare · Postgres）。
+这份清单里的方法（Day 1 建评估集、上线带监控）也是我们 AI 落地的做法：先流程调研，PoC 第一周建评测集，用评分决定能不能上线，MVP 最快 7 天。除了 AI，也做外贸站/工厂站、企业官网、小程序、SaaS。
 
-为什么有人选我们：
+AI 落地按人天、模型调用、硬件、数据整理、运维分项报价，先调研、测算投入产出再报价（[AI 落地页](https://modalcube.com/ai-luodi?utm_source=github&utm_medium=readme&utm_campaign=ai-agent-luodi-shizhan)、[价格页](https://modalcube.com/jiage?utm_source=github&utm_medium=readme&utm_campaign=ai-agent-luodi-shizhan)）。上线后 30 天内免费修 bug、调性能；尾款结清后源码和部署账号全部移交。
 
-- **透明定价**：项目按范围报价，PoC / 创业级 / 私有化都有清晰区间，不玩猜价游戏。
-- **代码 100% 归你**，托管在你自己的 Git，不锁平台。
-- **Next.js 高性能**，手机端 PageSpeed 90+。
-- **上线后 30 天免费维护**，可选 SLA。
-- **企业法人主体担责**，固定团队、直接对接核心工程师，不是接力赛踢皮球。
+不确定值不值得上 AI？可以先做一次[AI 机会体检](https://modalcube.com/tools/ai-tijian?utm_source=github&utm_medium=readme&utm_campaign=ai-agent-luodi-shizhan)，或者直接聊：
 
-想做 AI 落地、或只是想聊聊你那个场景到底值不值得做 PoC，都可以找我：
-
-📧 **xqi@live.com** · 💬 微信 **gav1nq** · 🌐 **https://modalcube.com**
+📧 **qigaoxin@modalcube.com** · 💬 微信 **gav1nq** · 🌐 [modalcube.com](https://modalcube.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-agent-luodi-shizhan)
 
 <table align="center">
   <tr>
